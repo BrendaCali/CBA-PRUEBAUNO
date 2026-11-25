@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+.next/
+out/
+.vercel/
+.DS_Store
+*.log
+# Skills de agentes instaladas localmente (no son parte de la app)
+.agents/
+.claude/
+skills-lock.json
