@@ -34,32 +34,40 @@ export default function Descuento() {
       {(user) => (
         <div style={{ maxWidth: 560, margin: "0 auto" }}>
           <h1 className="page-title rise">Descuento del día</h1>
+
           {activo ? (
-            <div className="card pop" style={{ padding: 28 }}>
-              <div className="stack" style={{ gap: 12 }}>
-                <span className="badge badge-done" style={{ alignSelf: "flex-start" }}>Activo hoy</span>
-                <h2 style={{ fontSize: 28 }}>{lugar?.descuento?.titulo}</h2>
-                <p className="muted">{lugar?.nombre} · {lugar?.descuento?.detalle}</p>
-                <div className="info info-gold">
-                  <div>
-                    <p className="small muted">Para el personal de boletería</p>
-                    <strong style={{ fontSize: 20 }}>{user.apodo}</strong>
-                    <p className="small">Obtenido el {new Date(d.at).toLocaleString("es-BO")}</p>
-                  </div>
+            <div className="pase-wrap pop">
+              <div className="tk-card pase">
+                <div className="pase-top">
+                  <span className="badge badge-green" style={{ alignSelf: "flex-start" }}>Activo hoy</span>
+                  <h2>{lugar?.descuento?.titulo}</h2>
+                  <p className="muted">{lugar?.nombre} · {lugar?.descuento?.detalle}</p>
                 </div>
-                <p className="small muted">Podrás usar otro descuento en {formato(espera)}.</p>
+                <div className="pase-pie">
+                  <span className="small muted">Para el personal de boletería</span>
+                  <span className="pase-nombre">{user.apodo}</span>
+                  <span className="small">Obtenido el {new Date(d.at).toLocaleString("es-BO")}</span>
+                </div>
               </div>
             </div>
           ) : (
-            <div className="card rise" style={{ padding: 28 }}>
+            <div className="panel rise" style={{ padding: 28 }}>
               <div className="stack">
-                <p>{d ? "Tu descuento anterior ya venció. Puedes ganar otro." : "Aún no tienes un descuento hoy."}</p>
+                <p style={{ fontSize: 20, fontWeight: 700 }}>
+                  {d ? "Tu descuento anterior ya venció. Puedes ganar otro." : "Aún no tienes un descuento hoy."}
+                </p>
                 <p className="muted">Escanea el tag de la boletería del teleférico para recibirlo. Hay uno por usuario cada 24 horas.</p>
-                <Link className="btn btn-primary" href="/lugar/teleferico">Ir al teleférico</Link>
+                <Link className="btn btn-primary" href="/lugar/teleferico" style={{ alignSelf: "flex-start" }}>Ir al teleférico</Link>
               </div>
             </div>
           )}
-          <p className="nota" style={{ marginTop: 20 }}>
+
+          {activo ? (
+            <p className="small muted" style={{ marginTop: 22, textAlign: "center" }}>
+              Podrás usar otro descuento en {formato(espera)}.
+            </p>
+          ) : null}
+          <p className="nota" style={{ marginTop: 22 }}>
             El descuento lo paga la alcaldía; la app no maneja pagos.
           </p>
         </div>

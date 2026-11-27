@@ -1,10 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import Shell from "@/components/Shell";
-import Foto from "@/components/Foto";
+import HeroValle from "@/components/HeroValle";
+import TiltCard from "@/components/TiltCard";
+import Ilustracion from "@/components/Ilustracion";
 import { CATEGORIAS, LUGARES } from "@/lib/data";
 import { getLogros } from "@/lib/store";
+
+const PALABRAS = ["Qué", "visitar", "en", "Cochabamba"];
+const RETARDOS = [0, 90, 160, 220];
 
 // Pantalla 2 · Catálogo
 export default function Catalogo() {
@@ -13,48 +17,72 @@ export default function Catalogo() {
   useEffect(() => setLogros(getLogros()), []);
 
   const items = LUGARES.filter((l) => l.categoria === cat);
+  const indice = Math.max(0, CATEGORIAS.findIndex((c) => c.id === cat));
+  const varios = items.length > 1;
 
   return (
-    <Shell>
+    <Shell bare tono="noche">
       {(user) => (
-        <>
-          <h1 className="page-title rise">Qué visitar en Cochabamba</h1>
-          <p className="page-sub rise" style={{ animationDelay: "30ms" }}>
-            Hola, {user.apodo}. Elige un lugar para ver su logro, su descuento y cómo llegar.
-          </p>
+        <div className="noche">
+          <HeroValle>
+            <h1>
+              {PALABRAS.map((p, i) => (
+                <span key={p} className="wm">
+                  <span className="w" style={{ "--i": i }}>{p}</span>
+                </span>
+              ))}
+            </h1>
+            <p>Hola, {user.apodo}. Elige un lugar para ver su logro, su descuento y cómo llegar.</p>
+            <div className="aguayo" aria-hidden="true" />
+          </HeroValle>
 
-          <div className="chips" style={{ marginBottom: 24 }} role="group" aria-label="Categorías">
-            {CATEGORIAS.map((c) => (
-              <button key={c.id} className="chip" aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>
-                {c.label}
-              </button>
-            ))}
-          </div>
+          <div className="container">
+            <div className="tabs-wrap">
+              <div className="tabs" role="tablist" aria-label="Categorías">
+                <span className="tabs-ind" style={{ transform: `translateX(${indice * 100}%)` }} aria-hidden="true" />
+                {CATEGORIAS.map((c) => (
+                  <button
+                    key={c.id}
+                    role="tab"
+                    className="tab"
+                    aria-selected={cat === c.id}
+                    onClick={() => setCat(c.id)}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-          <div className="grid">
-            {items.map((l, i) => {
-              const hecho = logros.some((x) => x.placeId === l.id);
-              return (
-                <Link key={l.id} href={`/lugar/${l.id}`} className="card card-link rise" style={{ animationDelay: `${50 + i * 40}ms` }}>
-                  <Foto label={l.nombre} height={160} />
-                  <div className="card-body">
-                    <span className="card-title">{l.nombre}</span>
-                    <span className="small muted">{l.zona}</span>
-                    <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-                      {l.logro ? <span className="badge badge-gold">Logro</span> : null}
-                      {l.descuento ? <span className="badge badge-green">Descuento</span> : null}
-                      {l.collage ? <span className="badge badge-green">Collage</span> : null}
-                      {hecho ? <span className="badge badge-done">Logrado</span> : null}
+            <div className="tk-grid" role="tabpanel">
+              {items.map((l, i) => {
+                const hecho = logros.some((x) => x.placeId === l.id);
+                const clase = !varios ? "tk-solo" : i === 0 ? "tk-feat" : "tk-side";
+                return (
+                  <TiltCard key={l.id} href={`/lugar/${l.id}`} className={clase} delay={RETARDOS[i] ?? 220}>
+                    <div className="tk-media">
+                      <Ilustracion lugar={l} />
                     </div>
-                  </div>
-                </Link>
-              );
-            })}
+                    <div className="tk-body">
+                      <div>
+                        <h2 className="tk-title">{l.nombre}</h2>
+                        <p className="tk-zona">{l.zona}</p>
+                      </div>
+                      <div className="tk-tags">
+                        {l.logro ? <span className="tag tag-logro">Logro</span> : null}
+                        {l.descuento ? <span className="tag tag-desc">Descuento</span> : null}
+                        {l.collage ? <span className="tag tag-collage">Collage</span> : null}
+                        {hecho ? <span className="tag tag-hecho">Logrado</span> : null}
+                      </div>
+                    </div>
+                  </TiltCard>
+                );
+              })}
+            </div>
+
+            <p className="nota">Datos de ejemplo: lo que está entre [corchetes] se confirma con la alcaldía.</p>
           </div>
-          <p className="nota" style={{ marginTop: 28 }}>
-            Datos de ejemplo: lo que está entre [corchetes] se confirma con la alcaldía.
-          </p>
-        </>
+        </div>
       )}
     </Shell>
   );

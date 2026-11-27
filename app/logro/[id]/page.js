@@ -15,8 +15,10 @@ export default function Logro() {
   const [resultado, setResultado] = useState(null);
   const [nfcMsg, setNfcMsg] = useState("");
   const [fotoOk, setFotoOk] = useState(false);
+  const [nfcSoportado, setNfcSoportado] = useState(false);
   const fileRef = useRef(null);
-  const nfcSoportado = typeof window !== "undefined" && "NDEFReader" in window;
+
+  useEffect(() => setNfcSoportado("NDEFReader" in window), []);
 
   const completar = useCallback(() => {
     if (!lugar) return;
@@ -67,11 +69,16 @@ export default function Logro() {
             <Link className="btn btn-outline" href="/catalogo">Volver al catálogo</Link>
           </>
         ) : !resultado ? (
-          <div className="stack rise" style={{ maxWidth: 560, margin: "0 auto", textAlign: "center", alignItems: "center", gap: 20 }}>
-            <h1 style={{ fontSize: 36 }}>{lugar.nombre}</h1>
-            <p className="muted">
-              Pasa el celular por el tag NFC del lugar para ganar el logro
-              <strong> “{lugar.logro}”</strong>.
+          <div className="stack rise" style={{ maxWidth: 580, margin: "24px auto 0", textAlign: "center", alignItems: "center", gap: 22 }}>
+            <div className="nfc" aria-hidden="true">
+              <span className="nfc-onda" />
+              <span className="nfc-onda" />
+              <span className="nfc-onda" />
+              <span className="nfc-centro">NFC</span>
+            </div>
+            <h1 className="lugar-title">{lugar.nombre}</h1>
+            <p className="muted" style={{ maxWidth: "40ch" }}>
+              Pasa el celular por el tag del lugar para ganar el logro <strong style={{ color: "var(--maiz)" }}>{lugar.logro}</strong>.
             </p>
             {nfcSoportado ? (
               <button className="btn btn-primary" onClick={leerNfc}>Leer tag NFC</button>
@@ -83,18 +90,18 @@ export default function Logro() {
             <Link href={`/lugar/${lugar.id}`} className="small muted">← Volver al lugar</Link>
           </div>
         ) : (
-          <div className="stack pop" style={{ maxWidth: 560, margin: "0 auto", textAlign: "center", alignItems: "center", gap: 18 }}>
-            <div className="info-ico" style={{ width: 88, height: 88, fontSize: 44, background: "var(--gold)" }} aria-hidden="true">★</div>
-            <p className="small muted" style={{ letterSpacing: ".08em", fontWeight: 700 }}>
-              {resultado.nuevo ? "LOGRO DESBLOQUEADO" : "YA TENÍAS ESTE LOGRO"}
+          <div className="logro-ok stack" style={{ maxWidth: 580, margin: "24px auto 0", textAlign: "center", alignItems: "center", gap: 18 }}>
+            <div className="sello" aria-hidden="true"><span>★</span></div>
+            <p className="muted" style={{ fontWeight: 700 }}>
+              {resultado.nuevo ? "Logro desbloqueado" : "Ya tenías este logro"}
             </p>
-            <h1 style={{ fontSize: 40 }}>{lugar.logro}</h1>
+            <h1 className="logro-titulo">{lugar.logro}</h1>
             <p className="muted">{lugar.nombre}</p>
 
             {resultado.desc ? (
               resultado.desc.ok ? (
-                <div className="info info-green" style={{ textAlign: "left", width: "100%" }}>
-                  <div className="info-ico" style={{ background: "var(--green)", color: "#fff" }} aria-hidden="true">%</div>
+                <div className="info info-green rise" style={{ textAlign: "left", width: "100%", animationDelay: "380ms" }}>
+                  <div className="info-ico" style={{ background: "var(--turquesa)" }} aria-hidden="true">%</div>
                   <div>
                     <strong>{lugar.descuento.titulo}</strong>
                     <p className="small muted">Muéstralo en boletería. Vuelve a estar disponible en 24 horas.</p>

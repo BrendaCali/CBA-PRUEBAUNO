@@ -12,7 +12,7 @@ const NAV = [
   { href: "/bitacora", label: "Bitácora", match: ["/bitacora"] },
 ];
 
-export default function Header({ user }) {
+export default function Header({ user, tono }) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -22,7 +22,7 @@ export default function Header({ user }) {
   }
 
   return (
-    <header className="header">
+    <header className={`header${tono === "noche" ? " header-dark" : ""}`}>
       <div className="container header-in">
         <Link href="/catalogo" className="brand">
           <span className="brand-mark" aria-hidden="true">

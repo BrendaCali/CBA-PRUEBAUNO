@@ -1,0 +1,213 @@
+/* Catálogo · "Noche andina": el valle al atardecer y tickets de aguayo. */
+
+.noche { min-height: calc(100vh - 68px); padding-bottom: 72px; }
+
+/* Portada */
+.hero {
+  position: relative;
+  min-height: min(80vh, 700px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: linear-gradient(180deg, #120E26 0%, #2A2150 38%, #7B2F66 68%, #E0703F 92%, #F2B134 100%);
+}
+.hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 14, 38, .78) 0%, rgba(18, 14, 38, .3) 46%, transparent 70%);
+  pointer-events: none;
+}
+.hero-copy { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 96px; }
+.hero h1 {
+  font-size: clamp(46px, 8.4vw, 108px);
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: .94;
+  letter-spacing: -.02em;
+  max-width: 11ch;
+}
+.hero p { margin-top: 22px; max-width: 44ch; font-size: 18px; color: rgba(246, 240, 227, .88); }
+
+/* Un solo momento orquestado: el título sube palabra por palabra */
+.wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-right: .22em; }
+.w { display: inline-block; animation: sube-palabra 720ms var(--ease-out) both; animation-delay: calc(var(--i) * 80ms + 120ms); }
+@keyframes sube-palabra { from { transform: translateY(105%); } to { transform: none; } }
+
+.aguayo {
+  width: 168px; height: 10px; margin-top: 30px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--magenta) 0 34px, var(--maiz) 34px 42px, var(--turquesa) 42px 72px, var(--hueso) 72px 78px);
+}
+
+/* Escena: movimiento propio (solo transform y opacity) */
+.gondola-sube { animation: sube-cable 26s ease-in-out infinite alternate; }
+.gondola-baja { animation: baja-cable 26s ease-in-out infinite alternate; }
+@keyframes sube-cable { to { transform: translate(1000px, -217px); } }
+@keyframes baja-cable { to { transform: translate(-1000px, 217px); } }
+.nube { animation: deriva 60s linear infinite alternate; }
+.nube-b { animation-duration: 80s; animation-direction: alternate-reverse; }
+@keyframes deriva { from { transform: translateX(-90px); } to { transform: translateX(90px); } }
+.estrella { animation: titila 5s ease-in-out infinite; }
+@keyframes titila { 0%, 100% { opacity: .9; } 50% { opacity: .25; } }
+
+/* Filtros: pestañas con indicador que se desliza */
+.tabs-wrap { position: relative; z-index: 2; margin-top: -32px; }
+.tabs {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+  width: min(500px, 100%); padding: 4px; border-radius: 999px;
+  background: rgba(21, 17, 43, .72); border: 1px solid rgba(246, 240, 227, .22);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.tab {
+  position: relative; z-index: 1; height: 48px; border: 0; background: none; border-radius: 999px;
+  color: rgba(246, 240, 227, .9); font: inherit; font-weight: 700; cursor: pointer;
+  transition: color 200ms ease, transform 160ms var(--ease-out);
+}
+.tab:active { transform: scale(0.97); }
+.tab[aria-selected="true"] { color: var(--tinta); }
+.tab:focus-visible { outline: 3px solid var(--maiz); outline-offset: 2px; }
+.tabs-ind {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3);
+  border-radius: 999px; background: var(--hueso);
+  transition: transform 280ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tab[aria-selected="false"]:hover { color: #fff; }
+}
+
+/* Tickets */
+.tk-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px;
+  padding: 48px 0 24px;
+}
+.tk-feat { grid-column: span 7; grid-row: span 2; }
+.tk-side, .tk-solo { grid-column: span 5; }
+
+.tk { perspective: 1000px; opacity: 0; height: 100%; }
+.tk.in { animation: reparte 560ms var(--ease-out) both; animation-delay: var(--d); }
+@keyframes reparte { from { opacity: 0; transform: translateY(28px) rotate(1.2deg); } to { opacity: 1; transform: none; } }
+
+.tk-link { display: block; height: 100%; color: inherit; text-decoration: none; border-radius: 20px; }
+.tk-link:focus-visible { outline: 3px solid var(--maiz); outline-offset: 5px; }
+.tk-tilt {
+  height: 100%;
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .38));
+  transition: transform 140ms var(--ease-out);
+  will-change: transform;
+}
+.tk-link:active .tk-tilt { transform: scale(0.985); }
+
+.tk-card {
+  --n: 13px;
+  --b: 138px;
+  position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--hueso); color: var(--tinta); border-radius: 20px;
+  -webkit-mask:
+    radial-gradient(circle var(--n) at 0 calc(100% - var(--b)), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--n) at 100% calc(100% - var(--b)), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--n) at 0 calc(100% - var(--b)), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--n) at 100% calc(100% - var(--b)), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.tk-feat .tk-card { --b: 150px; }
+
+.tk-media { position: relative; flex: 1; min-height: 160px; overflow: hidden; }
+.tk-feat .tk-media { min-height: 340px; }
+.ilu { position: absolute; inset: 0; }
+.ilu svg, .ilu img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.tk-body {
+  position: relative; height: var(--b); padding: 20px 22px 16px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+}
+.tk-body::before {
+  content: ""; position: absolute; left: 20px; right: 20px; top: 0;
+  border-top: 2px dotted rgba(27, 22, 48, .32);
+}
+.tk-title { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 23px; font-weight: 800; font-stretch: 88%; line-height: 1.08; }
+.tk-feat .tk-title { font-size: 34px; }
+.tk-zona { font-size: 14.5px; color: #4A4560; }
+.tk-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.tag-logro { background: var(--maiz); color: var(--tinta); }
+.tag-desc { background: var(--turquesa); color: var(--tinta); }
+.tag-collage { background: var(--magenta); color: #fff; }
+.tag-hecho { background: var(--tinta); color: var(--hueso); }
+
+.tk-glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 200ms ease; mix-blend-mode: soft-light; }
+
+.noche .nota { background: rgba(246, 240, 227, .08); color: rgba(246, 240, 227, .88); border-left-color: var(--maiz); margin-top: 24px; }
+
+@media (max-width: 860px) {
+  .tk-feat, .tk-side, .tk-solo { grid-column: span 12; grid-row: auto; }
+  .tk-feat .tk-media { min-height: 240px; }
+  .hero-copy { padding-top: 96px; padding-bottom: 72px; }
+}
+
+/* Registro: la escena ocupa toda la pantalla */
+.hero-full { min-height: calc(100vh - 0px); align-items: center; }
+.hero-full .hero-copy { padding-top: 40px; padding-bottom: 40px; }
+.hero-full::after { background: linear-gradient(90deg, rgba(18, 14, 38, .8) 0%, rgba(18, 14, 38, .35) 52%, transparent 78%); }
+.hero-full h1 { font-size: clamp(40px, 6.4vw, 84px); max-width: 12ch; }
+
+/* Detalle del lugar */
+.visual { position: relative; min-height: 480px; border-radius: 24px; overflow: hidden; box-shadow: 0 22px 44px rgba(0, 0, 0, .42); }
+.lugar-title { font-size: clamp(36px, 5vw, 60px); font-weight: 800; letter-spacing: -.01em; }
+.atras { display: inline-flex; margin-bottom: 18px; color: var(--suave); text-decoration: none; font-weight: 600; }
+.credito { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: #fff; background: rgba(21, 17, 43, .7); padding: 3px 8px; border-radius: 6px; }
+
+/* Logro: el sello se estampa una sola vez */
+.logro-ok { position: relative; }
+.logro-ok::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 520px; height: 520px; margin-left: -260px; margin-top: -120px;
+  background: radial-gradient(circle, rgba(242, 177, 52, .32), transparent 62%); pointer-events: none;
+}
+.sello {
+  position: relative; width: 148px; height: 148px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--magenta) 0 24%, var(--maiz) 0 30%, var(--turquesa) 0 56%, var(--hueso) 0 60%, var(--violeta) 0 80%, var(--maiz) 0 85%, var(--magenta) 0 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+  animation: estampa 560ms var(--ease-out) both;
+}
+.sello::before { content: ""; position: absolute; inset: 16px; border-radius: 50%; background: var(--maiz); }
+.sello span { position: relative; font-size: 60px; line-height: 1; color: var(--tinta); }
+@keyframes estampa {
+  from { opacity: 0; transform: scale(1.7) rotate(-16deg); }
+  60% { opacity: 1; transform: scale(.95) rotate(2deg); }
+  to { transform: none; }
+}
+.logro-titulo { font-size: clamp(36px, 5.4vw, 64px); font-weight: 800; letter-spacing: -.01em; animation: rise 320ms var(--ease-out) 260ms both; }
+
+/* Esperando el tag: ondas que indican "acerca el celular" */
+.nfc { position: relative; width: 150px; height: 150px; display: grid; place-items: center; }
+.nfc-onda { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--maiz); opacity: 0; animation: onda 2.4s var(--ease-out) infinite; }
+.nfc-onda:nth-child(2) { animation-delay: .8s; }
+.nfc-onda:nth-child(3) { animation-delay: 1.6s; }
+@keyframes onda { from { opacity: .8; transform: scale(.4); } to { opacity: 0; transform: scale(1.1); } }
+.nfc-centro { position: relative; width: 70px; height: 70px; border-radius: 50%; background: var(--maiz); color: var(--tinta); display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+
+/* Descuento: pase con perforación */
+.pase-wrap { max-width: 540px; margin: 0 auto; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .42)); }
+.pase { --b: 190px; border-radius: 22px; }
+.pase-top { position: relative; flex: 1; padding: 28px 28px 20px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.pase-top::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--magenta) 0 34px, var(--maiz) 34px 42px, var(--turquesa) 42px 72px, var(--hueso) 72px 78px); }
+.pase-top h2 { font-size: 34px; font-weight: 800; }
+.pase-pie { position: relative; height: var(--b); padding: 22px 28px; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+.pase-pie::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; border-top: 2px dotted rgba(27, 22, 48, .32); }
+.pase-nombre { font-family: var(--font-title); font-size: 30px; font-weight: 800; }
+
+/* Fiestas: banda de aguayo en cada pueblo */
+.banda {
+  height: 150px; display: flex; align-items: flex-end; padding: 14px 18px;
+  background: repeating-linear-gradient(90deg, var(--c1) 0 34px, var(--maiz) 34px 42px, var(--c2) 42px 72px, var(--hueso) 72px 78px);
+}
+.banda span { background: rgba(21, 17, 43, .9); color: var(--hueso); font-family: var(--font-title); font-weight: 800; font-size: 26px; padding: 4px 12px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sello, .logro-titulo, .nfc-onda { animation: none; }
+  .nfc-onda { opacity: .5; transform: scale(.8); }
+  .w, .gondola-sube, .gondola-baja, .nube, .estrella { animation: none; }
+  .tk { opacity: 1; }
+  .tk.in { animation: none; }
+  .tk-tilt, .tabs-ind { transition: none; }
+}
